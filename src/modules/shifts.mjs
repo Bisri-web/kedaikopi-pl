@@ -29,6 +29,9 @@ export function register(router, ctx) {
       if (!Number.isInteger(id) || !target) throw badRequest('EMPLOYEE_NOT_FOUND', 'Karyawan yang dipilih tidak ditemukan atau tidak aktif');
       if (!karyawanIds.includes(id)) karyawanIds.push(id);
     }
+    if (karyawanIds.length === 0) {
+      throw badRequest('INVALID_EMPLOYEES', 'Shift harus memiliki minimal satu karyawan aktif');
+    }
     return { namaShift, tanggal: src.tanggal, jamMulai: src.jamMulai, jamSelesai: src.jamSelesai, karyawanIds };
   }
 

@@ -725,6 +725,7 @@ describe('Shift kerja (FR-SHF-01)', () => {
       [{ ...base, jamMulai: '12:00', jamSelesai: '12:00' }, 400, 'INVALID_TIME_RANGE'],
       [{ ...base, jamMulai: '14:00', jamSelesai: '08:00' }, 400, 'INVALID_TIME_RANGE'],
       [{ ...base, karyawanIds: 'kasir' }, 400, 'INVALID_EMPLOYEES'],
+      [{ ...base, karyawanIds: [] }, 400, 'INVALID_EMPLOYEES'],
       [{ ...base, karyawanIds: [99999] }, 400, 'EMPLOYEE_NOT_FOUND']
     ];
     for (const [body, status, code] of cases) {
