@@ -1,0 +1,178 @@
+{
+  "id": "kedaikopi",
+  "name": "KedaiKopi",
+  "version": "1.0.0",
+  "description": "Model fitur lini produk perangkat lunak operasional kedai kopi KedaiKopi (FODA).",
+  "root": {
+    "key": "kedaikopi",
+    "name": "KedaiKopi",
+    "description": "Akar lini produk. Selalu dipilih pada setiap produk.",
+    "group": "root",
+    "children": [
+      {
+        "key": "manajemenMenu",
+        "name": "Manajemen Menu",
+        "group": "mandatory",
+        "description": "Pengelolaan item menu (Makanan/Minuman), kategori menu, harga, dan ketersediaan.",
+        "requirements": ["FR-MENU-01", "FR-MENU-02", "FR-MENU-03"]
+      },
+      {
+        "key": "penggunaPeran",
+        "name": "Pengguna & Peran",
+        "group": "mandatory",
+        "description": "Autentikasi staf, pengelolaan akun karyawan, dan otorisasi berbasis peran.",
+        "requirements": ["FR-USR-01", "FR-USR-02", "FR-USR-03"]
+      },
+      {
+        "key": "pemesanan",
+        "name": "Pemesanan",
+        "group": "mandatory",
+        "description": "Pencatatan pesanan makan di tempat dan bawa pulang beserta item dan catatan khusus.",
+        "requirements": ["FR-ORD-01", "FR-ORD-02", "FR-ORD-03", "FR-ORD-04", "FR-ORD-05"]
+      },
+      {
+        "key": "penyiapanPesanan",
+        "name": "Penyiapan Pesanan",
+        "group": "mandatory",
+        "description": "Papan penyiapan item minuman (barista) dan makanan (staf dapur) serta alur status pesanan.",
+        "requirements": ["FR-PRP-01", "FR-PRP-02", "FR-PRP-03", "FR-PRP-04", "FR-PRP-05"]
+      },
+      {
+        "key": "pembayaranTunai",
+        "name": "Pembayaran Tunai",
+        "group": "mandatory",
+        "description": "Pencatatan pembayaran tunai, perhitungan kembalian, dan struk digital.",
+        "requirements": ["FR-PAY-01", "FR-PAY-02"]
+      },
+      {
+        "key": "manajemenMeja",
+        "name": "Manajemen Meja",
+        "group": "mandatory",
+        "description": "Pengelolaan meja dan status KOSONG/TERISI yang mengikuti pesanan makan di tempat.",
+        "requirements": ["FR-TBL-01", "FR-TBL-02"]
+      },
+      {
+        "key": "laporanRingkas",
+        "name": "Laporan Ringkas",
+        "group": "xor",
+        "description": "Laporan penjualan harian ringkas: jumlah pesanan, pendapatan, diskon, dan daftar pesanan.",
+        "requirements": ["FR-REP-01"]
+      },
+      {
+        "key": "laporanAnalitik",
+        "name": "Laporan Analitik",
+        "group": "xor",
+        "description": "Laporan rentang tanggal dengan rincian metode bayar, tipe layanan, menu terlaris, tren harian, dan ekspor CSV.",
+        "requirements": ["FR-REP-02", "FR-REP-03"]
+      },
+      {
+        "key": "pembayaranNontunai",
+        "name": "Pembayaran Nontunai",
+        "group": "optional",
+        "description": "Pembayaran QRIS, kartu, atau dompet digital dengan penyedia layanan dan nomor referensi.",
+        "requirements": ["FR-PAY-03"]
+      },
+      {
+        "key": "promosiDiskon",
+        "name": "Promosi Diskon",
+        "group": "optional",
+        "description": "Kode promo berperiode yang dapat diterapkan pada pesanan pelanggan terdaftar.",
+        "requirements": ["FR-PRO-01", "FR-PRO-02"],
+        "children": [
+          {
+            "key": "diskonPersentase",
+            "name": "Diskon Persentase",
+            "group": "or",
+            "description": "Promosi berjenis persentase dari subtotal pesanan.",
+            "requirements": ["FR-PRO-02"]
+          },
+          {
+            "key": "diskonNominal",
+            "name": "Diskon Nominal",
+            "group": "or",
+            "description": "Promosi berjenis potongan nominal rupiah.",
+            "requirements": ["FR-PRO-02"]
+          }
+        ]
+      },
+      {
+        "key": "pelangganTerdaftar",
+        "name": "Pelanggan Terdaftar",
+        "group": "optional",
+        "description": "Data pelanggan tetap (nama, nomor telepon unik) yang dapat dihubungkan ke pesanan.",
+        "requirements": ["FR-CUS-01", "FR-CUS-02"]
+      },
+      {
+        "key": "loyalitasPelanggan",
+        "name": "Loyalitas Pelanggan",
+        "group": "optional",
+        "description": "Perolehan dan penukaran poin loyalitas pelanggan saat pembayaran.",
+        "requirements": ["FR-LOY-01", "FR-LOY-02"]
+      },
+      {
+        "key": "pelacakanStok",
+        "name": "Pelacakan Stok",
+        "group": "optional",
+        "description": "Master bahan baku, stok, stok minimum, dan peringatan stok menipis.",
+        "requirements": ["FR-INV-01", "FR-INV-02"],
+        "children": [
+          {
+            "key": "resepPemakaianBahan",
+            "name": "Resep & Pemakaian Bahan",
+            "group": "optional",
+            "description": "Komposisi resep per menu dan pengurangan stok otomatis saat item mulai disiapkan.",
+            "requirements": ["FR-RCP-01", "FR-RCP-02"]
+          },
+          {
+            "key": "pembelianBahan",
+            "name": "Pembelian Bahan",
+            "group": "optional",
+            "description": "Pengelolaan pemasok dan pembelian bahan baku yang menambah stok.",
+            "requirements": ["FR-PUR-01", "FR-PUR-02"]
+          }
+        ]
+      },
+      {
+        "key": "shiftKerja",
+        "name": "Shift Kerja",
+        "group": "optional",
+        "description": "Penjadwalan shift kerja karyawan.",
+        "requirements": ["FR-SHF-01"]
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "id": "C1",
+      "type": "requires",
+      "from": "promosiDiskon",
+      "to": "pelangganTerdaftar",
+      "description": "Promosi Diskon membutuhkan Pelanggan Terdaftar",
+      "message": "Batasan C1 dilanggar: Promosi Diskon membutuhkan Pelanggan Terdaftar"
+    },
+    {
+      "id": "C2",
+      "type": "requires",
+      "from": "loyalitasPelanggan",
+      "to": "pelangganTerdaftar",
+      "description": "Loyalitas Pelanggan membutuhkan Pelanggan Terdaftar",
+      "message": "Batasan C2 dilanggar: Loyalitas Pelanggan membutuhkan Pelanggan Terdaftar"
+    },
+    {
+      "id": "C3",
+      "type": "requires",
+      "from": "resepPemakaianBahan",
+      "to": "pelacakanStok",
+      "description": "Resep & Pemakaian Bahan membutuhkan Pelacakan Stok",
+      "message": "Batasan C3 dilanggar: Resep & Pemakaian Bahan membutuhkan Pelacakan Stok"
+    },
+    {
+      "id": "C4",
+      "type": "requires",
+      "from": "pembelianBahan",
+      "to": "pelacakanStok",
+      "description": "Pembelian Bahan membutuhkan Pelacakan Stok",
+      "message": "Batasan C4 dilanggar: Pembelian Bahan membutuhkan Pelacakan Stok"
+    }
+  ]
+}

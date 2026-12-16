@@ -1,0 +1,30 @@
+{
+  "product": "kopimax",
+  "name": "KopiMax",
+  "tagline": "Kontrol penuh operasional jaringan kedai kopi",
+  "description": "KopiMax adalah konfigurasi terluas lini KedaiKopi untuk kedai kopi besar atau jaringan kedai. KopiMax mengaktifkan seluruh fitur variabel: pembayaran nontunai, promosi persentase dan nominal, pelanggan terdaftar, loyalitas poin, pelacakan stok, resep dan pemakaian bahan, pembelian bahan, shift kerja karyawan, serta laporan analitik dengan ekspor CSV.",
+  "theme": {
+    "accent": "#7A3E9D",
+    "accentDark": "#522468",
+    "accentSoft": "#F0E6F7"
+  },
+  "features": [
+    "manajemenMenu",
+    "penggunaPeran",
+    "pemesanan",
+    "penyiapanPesanan",
+    "pembayaranTunai",
+    "manajemenMeja",
+    "laporanAnalitik",
+    "pembayaranNontunai",
+    "promosiDiskon",
+    "diskonPersentase",
+    "diskonNominal",
+    "pelangganTerdaftar",
+    "loyalitasPelanggan",
+    "pelacakanStok",
+    "resepPemakaianBahan",
+    "pembelianBahan",
+    "shiftKerja"
+  ]
+}

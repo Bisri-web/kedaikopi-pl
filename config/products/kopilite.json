@@ -1,0 +1,20 @@
+{
+  "product": "kopilite",
+  "name": "KopiLite",
+  "tagline": "POS ringkas untuk kedai kopi kecil",
+  "description": "KopiLite adalah produk dasar lini KedaiKopi untuk kedai kopi kecil yang dikelola pemilik dibantu kasir dan barista. Fokus pada pencatatan menu, pesanan, penyiapan, pembayaran tunai, meja, dan laporan penjualan harian ringkas.",
+  "theme": {
+    "accent": "#8B5E3C",
+    "accentDark": "#5C3A21",
+    "accentSoft": "#F3E9DF"
+  },
+  "features": [
+    "manajemenMenu",
+    "penggunaPeran",
+    "pemesanan",
+    "penyiapanPesanan",
+    "pembayaranTunai",
+    "manajemenMeja",
+    "laporanRingkas"
+  ]
+}

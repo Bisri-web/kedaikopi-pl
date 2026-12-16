@@ -1,0 +1,28 @@
+{
+  "product": "kopipro",
+  "name": "KopiPro",
+  "tagline": "Operasional lengkap untuk kedai kopi berkembang",
+  "description": "KopiPro ditujukan untuk kedai kopi menengah. Selain fitur inti, KopiPro mengaktifkan pembayaran nontunai, promosi persentase, pelanggan terdaftar, loyalitas poin, pelacakan stok, resep dan pemakaian bahan, pembelian bahan dari pemasok, serta laporan analitik dengan ekspor CSV.",
+  "theme": {
+    "accent": "#2F6F4E",
+    "accentDark": "#1F4D36",
+    "accentSoft": "#E3F1E9"
+  },
+  "features": [
+    "manajemenMenu",
+    "penggunaPeran",
+    "pemesanan",
+    "penyiapanPesanan",
+    "pembayaranTunai",
+    "manajemenMeja",
+    "laporanAnalitik",
+    "pembayaranNontunai",
+    "promosiDiskon",
+    "diskonPersentase",
+    "pelangganTerdaftar",
+    "loyalitasPelanggan",
+    "pelacakanStok",
+    "resepPemakaianBahan",
+    "pembelianBahan"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "kedaikopi-pl",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KedaiKopi PL - lini produk perangkat lunak operasional kedai kopi (KopiLite, KopiPro, KopiMax) dengan satu basis kode Node.js tanpa dependensi.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "start:kopilite": "node scripts/start-product.mjs kopilite",
+    "start:kopipro": "node scripts/start-product.mjs kopipro",
+    "start:kopimax": "node scripts/start-product.mjs kopimax",
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "check:config": "node scripts/check-config.mjs",
+    "pdf": "node scripts/build-srs-pdf.mjs"
+  }
+}
