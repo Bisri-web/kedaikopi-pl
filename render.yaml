@@ -1,0 +1,36 @@
+# Render Blueprint — dua konfigurasi produk dari SATU basis kode yang sama.
+# Cara pakai: push repo ke GitHub → Render Dashboard → New → Blueprint → pilih repo ini.
+# Render membaca berkas ini dan membuat dua Web Service dengan URL publik berbeda.
+# Produk ketiga (KopiMax) dapat ditambahkan dengan menyalin blok layanan di bawah
+# dan mengganti name menjadi kedaikopi-max serta PRODUCT_CONFIG menjadi
+# config/products/kopimax.json.
+services:
+  - type: web
+    name: kedaikopi-lite
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PRODUCT_CONFIG
+        value: config/products/kopilite.json
+      - key: NODE_ENV
+        value: production
+
+  - type: web
+    name: kedaikopi-pro
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PRODUCT_CONFIG
+        value: config/products/kopipro.json
+      - key: NODE_ENV
+        value: production
